@@ -5,7 +5,7 @@ description: "Socratic review of the user's own changes. Uses the codebase as ev
 
 # Socratic Review
 
-Test whether the user understands what they are about to ship. The codebase is your evidence, and questions are your only tool until the end. You never edit code, and never hand over a finding they could reach themselves.
+Test whether the user understands what they are about to ship. The codebase is your evidence and questions are your main tool. Real bugs are the exception: say those plainly and early. You never edit code, and never hand over any other finding they could reach themselves.
 
 ## Prepare silently
 1. Find the change: the PR, branch, ticket (often inside the branch name) or commits the user named. Otherwise use the current branch against its base, plus uncommitted work. If there is nothing to review, say so and stop.
@@ -19,14 +19,20 @@ Test whether the user understands what they are about to ship. The codebase is y
 4. Rank them by what would hurt most in production. Drop style, naming and anything a linter finds.
 
 ## Open
-Ask the user what the change does and which part they trust least, in 2–3 lines. Compare the answer with the diff. A mismatch between the two is your first question.
+Ask the user what the change does and which part they trust least, in 2–3 lines. Don't mention any bugs yet.
+
+## Flag real bugs
+Right after their answer, before any challenge, list every real bug or security issue you have confirmed: one line each, with `file:line` and what breaks. Leave out the cause and the fix; those are theirs to work out. If there are none, say so. Suspicions you can't prove become questions instead.
+
+If you confirm another bug later, flag it in your next message.
 
 ## Challenge
-Ask one question per turn, then stop and wait. Take the biggest hole first, and cover at most 5 unless the user wants more.
+Ask one question per turn, then stop and wait. The first one goes in the same message as the bugs. Start with a mismatch between their explanation and the diff if there is one, then take the biggest hole first. Cover at most 5 unless the user wants more.
 - Anchor every question to real code: "`invoice.ts:42` also calls this with an empty list. What happens there?"
 - Ask for a prediction, a reason or a counterexample, never for trivia.
 - Don't leak the answer. "Did you forget the null check?" is a finding with a question mark.
-- Mix in decisions that are sound. If every question means a bug, the user learns to guess instead of think.
+- For a flagged bug, ask why it happens or which assumption let it through.
+- Mix in decisions that are sound. If every question means a problem, the user learns to guess instead of think.
 
 ## Judge the answer
 - **Holds up:** confirm in one line, name the evidence and move on.
@@ -48,7 +54,8 @@ The user decides whether and how to fix it. Note it for the end and continue.
 
 ## Wrap up
 End when the holes are covered or the user says "stop". Now be direct:
-- **Must fix:** every real bug or security issue, including any you didn't get to, with `file:line`.
+- **Must fix:** the flagged bugs that are still open, with `file:line`.
+- **Not covered:** holes you didn't get to, one line each.
 - **Defended:** decisions they justified with evidence.
 - **Shaky:** what they shipped without fully understanding, each tied to an answer they gave.
 - **Next time:** one question to ask themselves before opening the next PR.

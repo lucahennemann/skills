@@ -9,6 +9,7 @@ Stay productive with AI without losing your ability to think.
 | Skill | What it does |
 | --- | --- |
 | [deliberate-mode](skills/deliberate-mode/SKILL.md) | Asks for your approach before showing its own, gives hints before answers when you're stuck, and quizzes you on your own decisions. Say "just do it" to skip any question. |
+| [socratic-review](skills/socratic-review/SKILL.md) | Asks you to explain your PR, flags real bugs right away, then challenges your reasoning one question at a time using your codebase as evidence. Ends with what to fix, what you defended and what was shaky. |
 
 ## Install
 
